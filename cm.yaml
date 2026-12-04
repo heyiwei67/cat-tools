@@ -4,160 +4,254 @@ mode: rule
 log-level: warning
 ipv6: false
 tcp-concurrent: true
+unified-delay: true
 
 dns:
   enable: true
   ipv6: false
-  enhanced-mode: redir-host
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter: ["*.lan", "*.local", "+.msftconnecttest.com", "+.msftncsi.com"]
   nameserver: [223.5.5.5, 119.29.29.29]
   fallback: [https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
   fallback-filter:
-    domain:
-      - '+.google.com'
-      - '+.youtube.com'
-      - '+.x.com'
-      - '+.twitter.com'
-      - '+.openai.com'
-      - '+.chatgpt.com'
-      - '+.instagram.com'
-      - '+.facebook.com'
-      - '+.telegram.org'
-      - '+.discord.com'
-      - '+.github.com'
-      - '+.wikipedia.org'
-      - '+.pixiv.net'
-      - '+.netflix.com'
     geoip: true
     geoip-code: CN
-    ipcidr:
-      - 240.0.0.0/4
-      - 0.0.0.0/8
-
-sniffer:
-  enable: true
-  force-dns-mapping: true
-  parse-pure-ip: true
-  sniff:
-    HTTP: { ports: [80, 8080-8880] }
-    TLS: { ports: [443, 8443] }
-    QUIC: { ports: [443, 8443] }
+    ipcidr: [240.0.0.0/4, 0.0.0.0/8]
 
 proxies:
-  - {name: "新西兰2", type: ss, server: 202.50.253.54, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true}
-  - {name: "意大利", type: ss, server: 202.50.253.63, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true}
-  - {name: "意大利2", type: ss, server: 202.50.253.27, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true}
-  - {name: "新西兰", type: ss, server: 202.50.253.81, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true}
-  - {name: "新西兰3", type: ss, server: 202.50.253.45, port: 19999, cipher: aes-256-gcm, password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", udp: true}
+  - name: "🇩🇪 德国 | DEU #2"
+    type: ss
+    server: "47.254.171.1"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    udp: true
+
+  - name: "意大利|@ipaojiedian"
+    type: ss
+    server: "202.50.253.63"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "意大利2|@ipaojiedian"
+    type: ss
+    server: "202.50.253.18"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "意大利|@ipaojiedian-2"
+    type: ss
+    server: "202.50.253.63"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "意大利2|@ipaojiedian-2"
+    type: ss
+    server: "202.50.253.18"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA"
+    type: ss
+    server: "202.50.253.27"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-2"
+    type: ss
+    server: "202.50.253.36"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-3"
+    type: ss
+    server: "202.50.253.45"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-4"
+    type: ss
+    server: "202.50.253.54"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-5"
+    type: ss
+    server: "202.50.253.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-6"
+    type: ss
+    server: "202.50.253.81"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-7"
+    type: ss
+    server: "202.50.253.90"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-8"
+    type: ss
+    server: "202.50.253.99"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇩🇪[www.v2nodes.com] ss-DE-1622"
+    type: ss
+    server: "47.254.143.169"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    udp: true
+
+  - name: "🇩🇪[www.v2nodes.com] ss-DE-1608"
+    type: ss
+    server: "47.254.149.216"
+    port: 443
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619"
+    type: ss
+    server: "202.50.253.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-2"
+    type: ss
+    server: "202.50.253.36"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-3"
+    type: ss
+    server: "202.50.253.81"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-4"
+    type: ss
+    server: "202.50.253.90"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-5"
+    type: ss
+    server: "202.50.253.45"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-6"
+    type: ss
+    server: "202.50.253.27"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹IT_1|1.1MB/s"
+    type: ss
+    server: "202.50.253.54"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
 
 proxy-groups:
   - name: PROXY
     type: url-test
-    proxies: ["新西兰2", "意大利", "意大利2", "新西兰3", "新西兰"]
     url: https://cp.cloudflare.com/generate_204
+    expected-status: "204"
     interval: 300
     tolerance: 50
-    expected-status: "204"
-    max-fail: 3
     lazy: true
+    max-fail: 3
+    proxies: ["🇩🇪 德国 | DEU #2", "意大利|@ipaojiedian", "意大利2|@ipaojiedian", "意大利|@ipaojiedian-2", "意大利2|@ipaojiedian-2", "🇮🇹 意大利 | ITA", "🇮🇹 意大利 | ITA-2", "🇮🇹 意大利 | ITA-3", "🇮🇹 意大利 | ITA-4", "🇮🇹 意大利 | ITA-5", "🇮🇹 意大利 | ITA-6", "🇮🇹 意大利 | ITA-7", "🇮🇹 意大利 | ITA-8", "🇩🇪[www.v2nodes.com] ss-DE-1622", "🇩🇪[www.v2nodes.com] ss-DE-1608", "🇮🇹[www.v2nodes.com] ss-IT-1619", "🇮🇹[www.v2nodes.com] ss-IT-1619-2", "🇮🇹[www.v2nodes.com] ss-IT-1619-3", "🇮🇹[www.v2nodes.com] ss-IT-1619-4", "🇮🇹[www.v2nodes.com] ss-IT-1619-5", "🇮🇹[www.v2nodes.com] ss-IT-1619-6", "🇮🇹IT_1|1.1MB/s"]
   - name: 手动选择
     type: select
-    proxies: ["新西兰2", "意大利", "意大利2", "新西兰3", "新西兰"]
+    proxies: ["🇩🇪 德国 | DEU #2", "意大利|@ipaojiedian", "意大利2|@ipaojiedian", "意大利|@ipaojiedian-2", "意大利2|@ipaojiedian-2", "🇮🇹 意大利 | ITA", "🇮🇹 意大利 | ITA-2", "🇮🇹 意大利 | ITA-3", "🇮🇹 意大利 | ITA-4", "🇮🇹 意大利 | ITA-5", "🇮🇹 意大利 | ITA-6", "🇮🇹 意大利 | ITA-7", "🇮🇹 意大利 | ITA-8", "🇩🇪[www.v2nodes.com] ss-DE-1622", "🇩🇪[www.v2nodes.com] ss-DE-1608", "🇮🇹[www.v2nodes.com] ss-IT-1619", "🇮🇹[www.v2nodes.com] ss-IT-1619-2", "🇮🇹[www.v2nodes.com] ss-IT-1619-3", "🇮🇹[www.v2nodes.com] ss-IT-1619-4", "🇮🇹[www.v2nodes.com] ss-IT-1619-5", "🇮🇹[www.v2nodes.com] ss-IT-1619-6", "🇮🇹IT_1|1.1MB/s"]
 
 rules:
-  - DOMAIN-SUFFIX,apple.com,DIRECT
-  - DOMAIN-SUFFIX,icloud.com,DIRECT
-  - DOMAIN-SUFFIX,mzstatic.com,DIRECT
-  - DOMAIN-SUFFIX,microsoft.com,DIRECT
-  - DOMAIN-SUFFIX,windowsupdate.com,DIRECT
-  - DOMAIN-SUFFIX,live.com,DIRECT
-  - DOMAIN-SUFFIX,bing.com,DIRECT
-  - DOMAIN-SUFFIX,office.com,DIRECT
-  - DOMAIN-SUFFIX,office365.com,DIRECT
-  - DOMAIN-SUFFIX,msftconnecttest.com,DIRECT
-  - DOMAIN-SUFFIX,adobe.com,DIRECT
-  - DOMAIN-SUFFIX,nvidia.com,DIRECT
-  - DOMAIN-SUFFIX,intel.com,DIRECT
-  - DOMAIN-SUFFIX,amd.com,DIRECT
-  - DOMAIN-SUFFIX,samsung.com,DIRECT
-  - DOMAIN-SUFFIX,sony.com,DIRECT
-  - DOMAIN-SUFFIX,nintendo.com,DIRECT
-  - DOMAIN-SUFFIX,playstation.com,DIRECT
-  - DOMAIN-SUFFIX,epicgames.com,DIRECT
-  - DOMAIN-SUFFIX,steamstatic.com,DIRECT
-  - DOMAIN-SUFFIX,qq.com,DIRECT
-  - DOMAIN-SUFFIX,tencent.com,DIRECT
-  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
-  - DOMAIN-SUFFIX,wechat.com,DIRECT
-  - DOMAIN-SUFFIX,baidu.com,DIRECT
-  - DOMAIN-SUFFIX,bdstatic.com,DIRECT
-  - DOMAIN-SUFFIX,bilibili.com,DIRECT
-  - DOMAIN-SUFFIX,hdslb.com,DIRECT
-  - DOMAIN-SUFFIX,taobao.com,DIRECT
-  - DOMAIN-SUFFIX,tmall.com,DIRECT
-  - DOMAIN-SUFFIX,alicdn.com,DIRECT
-  - DOMAIN-SUFFIX,alipay.com,DIRECT
-  - DOMAIN-SUFFIX,aliyun.com,DIRECT
-  - DOMAIN-SUFFIX,aliyuncs.com,DIRECT
-  - DOMAIN-SUFFIX,163.com,DIRECT
-  - DOMAIN-SUFFIX,126.net,DIRECT
-  - DOMAIN-SUFFIX,netease.com,DIRECT
-  - DOMAIN-SUFFIX,sina.com.cn,DIRECT
-  - DOMAIN-SUFFIX,weibo.com,DIRECT
-  - DOMAIN-SUFFIX,zhihu.com,DIRECT
-  - DOMAIN-SUFFIX,douyin.com,DIRECT
-  - DOMAIN-SUFFIX,kuaishou.com,DIRECT
-  - DOMAIN-SUFFIX,xiaomi.com,DIRECT
-  - DOMAIN-SUFFIX,mi.com,DIRECT
-  - DOMAIN-SUFFIX,huawei.com,DIRECT
-  - DOMAIN-SUFFIX,oppo.com,DIRECT
-  - DOMAIN-SUFFIX,vivo.com,DIRECT
-  - DOMAIN-SUFFIX,iqiyi.com,DIRECT
-  - DOMAIN-SUFFIX,youku.com,DIRECT
-  - DOMAIN-SUFFIX,csdn.net,DIRECT
-  - DOMAIN-SUFFIX,cnblogs.com,DIRECT
-  - DOMAIN-SUFFIX,gitee.com,DIRECT
-  - DOMAIN-SUFFIX,jianshu.com,DIRECT
-  - DOMAIN-SUFFIX,douban.com,DIRECT
-  - DOMAIN-SUFFIX,meituan.com,DIRECT
-  - DOMAIN-SUFFIX,dianping.com,DIRECT
-  - DOMAIN-SUFFIX,ctrip.com,DIRECT
-  - DOMAIN-SUFFIX,pinduoduo.com,DIRECT
-  - DOMAIN-SUFFIX,jd.com,DIRECT
-  - DOMAIN-SUFFIX,360.cn,DIRECT
-  - DOMAIN-SUFFIX,so.com,DIRECT
-  - DOMAIN-SUFFIX,sogou.com,DIRECT
-  - DOMAIN-SUFFIX,bytedance.com,DIRECT
-  - DOMAIN-SUFFIX,toutiao.com,DIRECT
-  - DOMAIN-SUFFIX,xhscdn.com,DIRECT
-  - DOMAIN-SUFFIX,miui.com,DIRECT
   - DOMAIN-SUFFIX,google.com,PROXY
   - DOMAIN-SUFFIX,googleapis.com,PROXY
   - DOMAIN-SUFFIX,gstatic.com,PROXY
-  - DOMAIN-SUFFIX,googleusercontent.com,PROXY
   - DOMAIN-SUFFIX,youtube.com,PROXY
   - DOMAIN-SUFFIX,ytimg.com,PROXY
   - DOMAIN-SUFFIX,googlevideo.com,PROXY
-  - DOMAIN-SUFFIX,ggpht.com,PROXY
   - DOMAIN-SUFFIX,x.com,PROXY
   - DOMAIN-SUFFIX,twitter.com,PROXY
   - DOMAIN-SUFFIX,t.co,PROXY
   - DOMAIN-SUFFIX,twimg.com,PROXY
-  - DOMAIN-SUFFIX,chatgpt.com,PROXY
   - DOMAIN-SUFFIX,openai.com,PROXY
+  - DOMAIN-SUFFIX,chatgpt.com,PROXY
+  - DOMAIN-SUFFIX,oaistatic.com,PROXY
+  - DOMAIN-SUFFIX,oaiusercontent.com,PROXY
   - DOMAIN-SUFFIX,instagram.com,PROXY
   - DOMAIN-SUFFIX,facebook.com,PROXY
-  - DOMAIN-SUFFIX,whatsapp.com,PROXY
+  - DOMAIN-SUFFIX,fbcdn.net,PROXY
   - DOMAIN-SUFFIX,telegram.org,PROXY
   - DOMAIN-SUFFIX,t.me,PROXY
-  - DOMAIN-SUFFIX,reddit.com,PROXY
   - DOMAIN-SUFFIX,discord.com,PROXY
+  - DOMAIN-SUFFIX,discordapp.com,PROXY
   - DOMAIN-SUFFIX,github.com,PROXY
   - DOMAIN-SUFFIX,githubusercontent.com,PROXY
   - DOMAIN-SUFFIX,wikipedia.org,PROXY
   - DOMAIN-SUFFIX,pixiv.net,PROXY
   - DOMAIN-SUFFIX,netflix.com,PROXY
   - DOMAIN-SUFFIX,spotify.com,PROXY
-  - DOMAIN-SUFFIX,tiktok.com,PROXY
-  - GEOIP,LAN,DIRECT
+  - DOMAIN-SUFFIX,twitch.tv,PROXY
+  - DOMAIN-SUFFIX,reddit.com,PROXY
+  - DOMAIN-SUFFIX,claude.ai,PROXY
+  - DOMAIN-SUFFIX,anthropic.com,PROXY
+  - DOMAIN-SUFFIX,grok.com,PROXY
+  - DOMAIN-SUFFIX,x.ai,PROXY
+  - DOMAIN-SUFFIX,mistral.ai,PROXY
+  - DOMAIN-SUFFIX,deepl.com,PROXY
+  - DOMAIN-SUFFIX,pypi.org,PROXY
+  - DOMAIN-SUFFIX,npmjs.com,PROXY
+  - DOMAIN-SUFFIX,steamcommunity.com,PROXY
+  - DOMAIN-SUFFIX,telegram-cdn.org,PROXY
+  - DOMAIN-SUFFIX,tdesktop.com,PROXY
+  - DOMAIN-SUFFIX,cn,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,PROXY
