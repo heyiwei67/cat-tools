@@ -79,111 +79,186 @@ sniffer:
     QUIC: { ports: [443, 8443] }
 
 proxies:
-  - name: "CF-Pages"
-    type: vless
-    server: chenzhong.dpdns.org
+  - name: "🇩🇪 德国 | DEU #2"
+    type: ss
+    server: "47.254.171.1"
     port: 443
-    uuid: 7443b319-a19e-4743-b0ef-4087f52610ab
-    network: ws
-    tls: true
-    servername: chenzhong.dpdns.org
-    client-fingerprint: chrome
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
     udp: true
-    ws-opts:
-      path: "/"
-      headers:
-        Host: chenzhong.dpdns.org
-  - name: "FX-意大利|@ripaoj"
-    type: "ss"
+
+  - name: "意大利|@ipaojiedian"
+    type: ss
     server: "202.50.253.63"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-  - name: "FX-意大利2|@ripao"
-    type: "ss"
+
+  - name: "意大利2|@ipaojiedian"
+    type: ss
+    server: "202.50.253.18"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "意大利|@ipaojiedian-2"
+    type: ss
+    server: "202.50.253.63"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "意大利2|@ipaojiedian-2"
+    type: ss
+    server: "202.50.253.18"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA"
+    type: ss
     server: "202.50.253.27"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-  - name: "FX-日本+东京Amazon"
-    type: "vless"
-    server: "zfapi.zalolink.com"
-    port: 46957
-    uuid: "57beeeb0-03fc-4fc9-94da-7604488a7134"
-    network: "tcp"
-    udp: true
-  - name: "FX-新西兰+V2CROSS"
-    type: "ss"
-    server: "202.50.253.81"
+
+  - name: "🇮🇹 意大利 | ITA-2"
+    type: ss
+    server: "202.50.253.36"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-  - name: "FX-英国+V2CROSS."
-    type: "vless"
-    server: "2.26.251.236"
-    port: 443
-    uuid: "c16e8cdb-65dd-4049-bc65-14c051b8a6c6"
-    network: "tcp"
-    udp: true
-  - name: "FX-新西兰+V2C-2"
-    type: "ss"
-    server: "202.50.253.54"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-  - name: "FX-新西兰+V2C-3"
-    type: "ss"
+
+  - name: "🇮🇹 意大利 | ITA-3"
+    type: ss
     server: "202.50.253.45"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-  - name: "FX-西班牙+V2CROSS"
-    type: "vless"
-    server: "196.196.149.80"
+
+  - name: "🇮🇹 意大利 | ITA-4"
+    type: ss
+    server: "202.50.253.54"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-5"
+    type: ss
+    server: "202.50.253.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-6"
+    type: ss
+    server: "202.50.253.81"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-7"
+    type: ss
+    server: "202.50.253.90"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-8"
+    type: ss
+    server: "202.50.253.99"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇩🇪[www.v2nodes.com] ss-DE-1622"
+    type: ss
+    server: "47.254.143.169"
     port: 443
-    uuid: "4201786b-d99b-4147-a5f0-20d47acddb81"
-    network: "tcp"
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
     udp: true
-  - name: "FX-香港+葵兴数据中心"
-    type: "trojan"
-    server: "sclass-b1.catcat321.com"
-    port: 20028
-    password: "/d7563108-615c-4338-a7bd-77f359869a4a"
-    sni: "hk.catxstar.com"
-    udp: true
-    skip-cert-verify: true
-  - name: "FX-爱沙尼亚+V2CROS"
-    type: "vless"
-    server: "196.196.148.85"
+
+  - name: "🇩🇪[www.v2nodes.com] ss-DE-1608"
+    type: ss
+    server: "47.254.149.216"
     port: 443
-    uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
-    network: "tcp"
+    cipher: "2022-blake3-chacha20-poly1305"
+    password: "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
     udp: true
-  - name: "FX-日本+东京Am-2"
-    type: "trojan"
-    server: "sclass-c2.catcat321.com"
-    port: 20051
-    password: "/d9064589-74af-432a-9390-5d8a9da281bf"
-    sni: "hk.catxstar.com"
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619"
+    type: ss
+    server: "202.50.253.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
-    skip-cert-verify: true
-  - name: "FX-塞舌尔+V2CROSS"
-    type: "vless"
-    server: "196.199.122.2"
-    port: 443
-    uuid: "4201786b-d99b-4147-a5f0-20d47acddb81"
-    network: "tcp"
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-2"
+    type: ss
+    server: "202.50.253.36"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-3"
+    type: ss
+    server: "202.50.253.81"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-4"
+    type: ss
+    server: "202.50.253.90"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-5"
+    type: ss
+    server: "202.50.253.45"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-1619-6"
+    type: ss
+    server: "202.50.253.27"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹IT_1|1.1MB/s"
+    type: ss
+    server: "202.50.253.54"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
 proxy-groups:
   - name: PROXY
     type: url-test
-    proxies: ["FX-意大利|@ripaoj", "FX-意大利2|@ripao", "FX-新西兰+V2CROSS", "FX-新西兰+V2C-2", "FX-新西兰+V2C-3"]
+    proxies: ["🇩🇪 德国 | DEU #2", "意大利|@ipaojiedian", "意大利2|@ipaojiedian", "意大利|@ipaojiedian-2", "意大利2|@ipaojiedian-2", "🇮🇹 意大利 | ITA", "🇮🇹 意大利 | ITA-2", "🇮🇹 意大利 | ITA-3", "🇮🇹 意大利 | ITA-4", "🇮🇹 意大利 | ITA-5", "🇮🇹 意大利 | ITA-6", "🇮🇹 意大利 | ITA-7", "🇮🇹 意大利 | ITA-8", "🇩🇪[www.v2nodes.com] ss-DE-1622", "🇩🇪[www.v2nodes.com] ss-DE-1608", "🇮🇹[www.v2nodes.com] ss-IT-1619", "🇮🇹[www.v2nodes.com] ss-IT-1619-2", "🇮🇹[www.v2nodes.com] ss-IT-1619-3", "🇮🇹[www.v2nodes.com] ss-IT-1619-4", "🇮🇹[www.v2nodes.com] ss-IT-1619-5", "🇮🇹[www.v2nodes.com] ss-IT-1619-6", "🇮🇹IT_1|1.1MB/s"]
     use: [RIPAO, FREEFQ, ERMAOZI, PEASOFT]
     url: https://cp.cloudflare.com/generate_204
     interval: 300
