@@ -21,63 +21,131 @@ dns:
     ipcidr: [240.0.0.0/4, 0.0.0.0/8]
 
 proxies:
-  - name: "意大利|@ipaojiedian"
-    type: ss
-    server: "202.50.253.63"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "n000"
+    type: vless
+    server: "139.162.91.182"
+    port: 443
+    uuid: "b4ec7f6b-b41e-4018-9f76-19204e138db9"
+    network: "ws"
+    tls: true
+    udp: true
+    servername: "itunes.apple.com"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
+
+  - name: "n001"
+    type: vless
+    server: "172.233.129.172"
+    port: 443
+    uuid: "40a4b915-5e6f-4316-9bb1-e899f30608e3"
+    network: "ws"
+    tls: true
+    udp: true
+    servername: "itunes.apple.com"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
+
+  - name: "n002"
+    type: vless
+    server: "172.105.197.24"
+    port: 443
+    uuid: "81f4e114-5a60-41b5-9038-8d742380c84f"
+    network: "ws"
+    tls: true
+    udp: true
+    servername: "itunes.apple.com"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
+
+  - name: "n003"
+    type: vless
+    server: "172.235.32.253"
+    port: 443
+    uuid: "62fe4c8e-2620-478c-9c39-3d4e12848ff4"
+    network: "ws"
+    tls: true
+    udp: true
+    servername: "itunes.apple.com"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
+
+  - name: "n004"
+    type: trojan
+    server: "zhilegelian444.bpca2026.top"
+    port: 443
+    password: "918cca0d-641f-4160-b3d2-1e48c15d1dd0"
+    sni: "zhilegelian444.bpca2026.top"
     udp: true
 
-  - name: "🇮🇹 意大利 | ITA"
-    type: ss
-    server: "202.50.253.27"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "n005"
+    type: vless
+    server: "45.76.100.165"
+    port: 443
+    uuid: "53427844-5ef5-4030-abbf-ec359c61e81d"
+    network: "ws"
+    tls: true
     udp: true
+    servername: "itunes.apple.com"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
 
-  - name: "🇮🇹 意大利 | ITA-2"
-    type: ss
-    server: "202.50.253.36"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "n006"
+    type: vless
+    server: "172.235.51.71"
+    port: 443
+    uuid: "3c17ead6-201a-4fba-8246-6327b911a1be"
+    network: "ws"
+    tls: true
     udp: true
+    servername: "itunes.apple.com"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
 
-  - name: "🇮🇹 意大利 | ITA-3"
-    type: ss
-    server: "202.50.253.45"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "n007"
+    type: vless
+    server: "172.236.241.130"
+    port: 443
+    uuid: "21117a67-21c2-4e2a-ba8f-bc49e23b0ae8"
+    network: "ws"
+    tls: true
     udp: true
+    servername: "itunes.apple.com"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/ws"
+      headers:
+        Host: "itunes.apple.com"
 
-  - name: "🇮🇹 意大利 | ITA-5"
-    type: ss
-    server: "202.50.253.72"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+  - name: "n008"
+    type: vless
+    server: "216.106.187.170"
+    port: 443
+    uuid: "03fcc618-b93d-6796-6aed-8a38c975d581"
+    network: "tcp"
+    tls: true
     udp: true
+    servername: "kuruish.org"
+    client-fingerprint: chrome
 
-  - name: "🇮🇹 意大利 | ITA-6"
-    type: ss
-    server: "202.50.253.81"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "🇮🇹 意大利 | ITA-7"
-    type: ss
-    server: "202.50.253.90"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "🇮🇹 意大利 | ITA-8"
+  - name: "n009"
     type: ss
     server: "202.50.253.99"
     port: 19999
@@ -85,39 +153,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "🇮🇹[www.v2nodes.com] ss-IT-"
-    type: ss
-    server: "202.50.253.72"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "🇮🇹[www.v2nodes.com] ss-IT--2"
-    type: ss
-    server: "202.50.253.36"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "🇮🇹[www.v2nodes.com] ss-IT--3"
-    type: ss
-    server: "202.50.253.81"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "🇮🇹[www.v2nodes.com] ss-IT--4"
-    type: ss
-    server: "202.50.253.90"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "🇮🇹[www.v2nodes.com] ss-IT--5"
+  - name: "n010"
     type: ss
     server: "202.50.253.45"
     port: 19999
@@ -125,15 +161,15 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "🇮🇹[www.v2nodes.com] ss-IT--6"
+  - name: "n011"
     type: ss
-    server: "202.50.253.27"
+    server: "202.50.253.72"
     port: 19999
     cipher: "aes-256-gcm"
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "🇮🇹IT_1|1.1MB/s"
+  - name: "n012"
     type: ss
     server: "202.50.253.54"
     port: 19999
@@ -141,6 +177,138 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
+  - name: "n013"
+    type: ss
+    server: "202.50.253.81"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "n014"
+    type: vless
+    server: "ru-nltw1.wemakecode.ru"
+    port: 443
+    uuid: "8b068a65-22c3-47bc-9adf-177cb7b96b8d"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "ru-nltw1.wemakecode.ru"
+    client-fingerprint: chrome
+
+  - name: "n015"
+    type: vless
+    server: "164.5.225.125"
+    port: 443
+    uuid: "1921f41b-3860-4a73-93c1-2d89e7b44b0b"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "55661dt.nl9.hopnode.icu"
+    client-fingerprint: chrome
+
+  - name: "n016"
+    type: vless
+    server: "13.141.36.136"
+    port: 443
+    uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "fc82dfx.nl8.h1clayd.click"
+    client-fingerprint: chrome
+
+  - name: "n017"
+    type: vless
+    server: "196.240.4.23"
+    port: 443
+    uuid: "0a6d793d-c0a7-4085-ab1e-7a8273c6516e"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "0a6d793d.ferrin.uk"
+    client-fingerprint: chrome
+
+  - name: "n018"
+    type: vless
+    server: "196.240.6.121"
+    port: 443
+    uuid: "20be5387-ac14-45ea-a9d5-9ceb89eb64da"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "20be5387.ferrin.uk"
+    client-fingerprint: chrome
+
+  - name: "n019"
+    type: vless
+    server: "196.196.148.85"
+    port: 443
+    uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "5d0319t.nl7.h1clayd.click"
+    client-fingerprint: chrome
+
+  - name: "n020"
+    type: vless
+    server: "196.240.4.22"
+    port: 443
+    uuid: "4c922a45-0f84-449e-8bc9-99d9e2b7cf06"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "4c922a45.ferrin.uk"
+    client-fingerprint: chrome
+
+  - name: "n021"
+    type: vless
+    server: "77.83.198.35"
+    port: 443
+    uuid: "69c4d58e-b232-4668-97d7-b43d96b739fb"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "6a64d6t.pl5.hopnode.icu"
+    client-fingerprint: chrome
+
+  - name: "n022"
+    type: vless
+    server: "196.196.148.227"
+    port: 443
+    uuid: "2d0e52a0-2600-46a2-9b98-14ac868ce341"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "6d0d3ct.se5.h1clayd.shop"
+    client-fingerprint: chrome
+
+  - name: "n023"
+    type: vless
+    server: "u0.w-2.de5.net"
+    port: 443
+    uuid: "978a52ab-646a-4460-a5a4-8a57e0c2085b"
+    network: "ws"
+    tls: true
+    udp: true
+    servername: "u0.w-2.de5.net"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/cAZEFdwMKxCQ5Ururch94"
+      headers:
+        Host: "u0.w-2.de5.net"
+
+  - name: "n024"
+    type: vless
+    server: "t5.w-9.de5.net"
+    port: 443
+    uuid: "a521e547-0a42-48cd-96df-1d366585e303"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "t5.w-9.de5.net"
+    client-fingerprint: chrome
 
 proxy-groups:
   - name: PROXY
@@ -151,10 +319,10 @@ proxy-groups:
     tolerance: 60
     lazy: true
     max-fail: 3
-    proxies: ["意大利|@ipaojiedian", "🇮🇹 意大利 | ITA", "🇮🇹 意大利 | ITA-2", "🇮🇹 意大利 | ITA-3", "🇮🇹 意大利 | ITA-5", "🇮🇹 意大利 | ITA-6", "🇮🇹 意大利 | ITA-7", "🇮🇹 意大利 | ITA-8", "🇮🇹[www.v2nodes.com] ss-IT-", "🇮🇹[www.v2nodes.com] ss-IT--2", "🇮🇹[www.v2nodes.com] ss-IT--3", "🇮🇹[www.v2nodes.com] ss-IT--4", "🇮🇹[www.v2nodes.com] ss-IT--5", "🇮🇹[www.v2nodes.com] ss-IT--6", "🇮🇹IT_1|1.1MB/s"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008", "n009", "n010", "n011", "n012", "n013", "n014", "n015", "n016", "n017", "n018", "n019", "n020", "n021", "n022", "n023", "n024"]
   - name: 手动
     type: select
-    proxies: ["意大利|@ipaojiedian", "🇮🇹 意大利 | ITA", "🇮🇹 意大利 | ITA-2", "🇮🇹 意大利 | ITA-3", "🇮🇹 意大利 | ITA-5", "🇮🇹 意大利 | ITA-6", "🇮🇹 意大利 | ITA-7", "🇮🇹 意大利 | ITA-8", "🇮🇹[www.v2nodes.com] ss-IT-", "🇮🇹[www.v2nodes.com] ss-IT--2", "🇮🇹[www.v2nodes.com] ss-IT--3", "🇮🇹[www.v2nodes.com] ss-IT--4", "🇮🇹[www.v2nodes.com] ss-IT--5", "🇮🇹[www.v2nodes.com] ss-IT--6", "🇮🇹IT_1|1.1MB/s"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008", "n009", "n010", "n011", "n012", "n013", "n014", "n015", "n016", "n017", "n018", "n019", "n020", "n021", "n022", "n023", "n024"]
 
 rules:
   - DOMAIN-SUFFIX,google.com,PROXY
