@@ -1,0 +1,168 @@
+mixed-port: 7897
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+tcp-concurrent: true
+unified-delay: true
+external-controller: 127.0.0.1:9097
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter: ["*.lan", "*.local", "+.msftconnecttest.com", "+.msftncsi.com"]
+  nameserver: [223.5.5.5, 119.29.29.29]
+  fallback: [https://doh.pub/dns-query, https://dns.alidns.com/dns-query]
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr: [240.0.0.0/4, 0.0.0.0/8]
+
+proxies:
+  - name: "意大利|@ipaojiedian"
+    type: ss
+    server: "202.50.253.63"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA"
+    type: ss
+    server: "202.50.253.27"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-2"
+    type: ss
+    server: "202.50.253.36"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-3"
+    type: ss
+    server: "202.50.253.45"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-5"
+    type: ss
+    server: "202.50.253.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-6"
+    type: ss
+    server: "202.50.253.81"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-7"
+    type: ss
+    server: "202.50.253.90"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹 意大利 | ITA-8"
+    type: ss
+    server: "202.50.253.99"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT-"
+    type: ss
+    server: "202.50.253.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT--2"
+    type: ss
+    server: "202.50.253.36"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT--3"
+    type: ss
+    server: "202.50.253.81"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT--4"
+    type: ss
+    server: "202.50.253.90"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT--5"
+    type: ss
+    server: "202.50.253.45"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹[www.v2nodes.com] ss-IT--6"
+    type: ss
+    server: "202.50.253.27"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "🇮🇹IT_1|1.1MB/s"
+    type: ss
+    server: "202.50.253.54"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+
+proxy-groups:
+  - name: PROXY
+    type: url-test
+    url: https://cp.cloudflare.com/generate_204
+    expected-status: "204"
+    interval: 300
+    tolerance: 60
+    lazy: true
+    max-fail: 3
+    proxies: ["意大利|@ipaojiedian", "🇮🇹 意大利 | ITA", "🇮🇹 意大利 | ITA-2", "🇮🇹 意大利 | ITA-3", "🇮🇹 意大利 | ITA-5", "🇮🇹 意大利 | ITA-6", "🇮🇹 意大利 | ITA-7", "🇮🇹 意大利 | ITA-8", "🇮🇹[www.v2nodes.com] ss-IT-", "🇮🇹[www.v2nodes.com] ss-IT--2", "🇮🇹[www.v2nodes.com] ss-IT--3", "🇮🇹[www.v2nodes.com] ss-IT--4", "🇮🇹[www.v2nodes.com] ss-IT--5", "🇮🇹[www.v2nodes.com] ss-IT--6", "🇮🇹IT_1|1.1MB/s"]
+  - name: 手动
+    type: select
+    proxies: ["意大利|@ipaojiedian", "🇮🇹 意大利 | ITA", "🇮🇹 意大利 | ITA-2", "🇮🇹 意大利 | ITA-3", "🇮🇹 意大利 | ITA-5", "🇮🇹 意大利 | ITA-6", "🇮🇹 意大利 | ITA-7", "🇮🇹 意大利 | ITA-8", "🇮🇹[www.v2nodes.com] ss-IT-", "🇮🇹[www.v2nodes.com] ss-IT--2", "🇮🇹[www.v2nodes.com] ss-IT--3", "🇮🇹[www.v2nodes.com] ss-IT--4", "🇮🇹[www.v2nodes.com] ss-IT--5", "🇮🇹[www.v2nodes.com] ss-IT--6", "🇮🇹IT_1|1.1MB/s"]
+
+rules:
+  - DOMAIN-SUFFIX,google.com,PROXY
+  - DOMAIN-SUFFIX,youtube.com,PROXY
+  - DOMAIN-SUFFIX,x.com,PROXY
+  - DOMAIN-SUFFIX,openai.com,PROXY
+  - DOMAIN-SUFFIX,chatgpt.com,PROXY
+  - DOMAIN-SUFFIX,telegram.org,PROXY
+  - DOMAIN-SUFFIX,github.com,PROXY
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
