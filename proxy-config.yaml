@@ -136,6 +136,25 @@ proxies:
 
   - name: "n008"
     type: vless
+    server: "191.223.39.246"
+    port: 443
+    uuid: "16e7bbe3-1299-4ddb-a4d8-cb3c027e09c6"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "www.17173.com"
+    client-fingerprint: chrome
+
+  - name: "n009"
+    type: trojan
+    server: "sclass-c2.catcat321.com"
+    port: 20003
+    password: "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
+    sni: "hk.catxstar.com"
+    udp: true
+
+  - name: "n010"
+    type: vless
     server: "216.106.187.170"
     port: 443
     uuid: "03fcc618-b93d-6796-6aed-8a38c975d581"
@@ -145,7 +164,29 @@ proxies:
     servername: "kuruish.org"
     client-fingerprint: chrome
 
-  - name: "n009"
+  - name: "n011"
+    type: vless
+    server: "8.217.1.203"
+    port: 8443
+    uuid: "8b17beac-b143-447d-aa68-14cbb121a602"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "www.apple.com"
+    client-fingerprint: chrome
+
+  - name: "n012"
+    type: vless
+    server: "8.210.92.38"
+    port: 443
+    uuid: "4fc9dc3d-0d57-49e7-9bc0-e323165241bf"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "www.ebay.com"
+    client-fingerprint: chrome
+
+  - name: "n013"
     type: ss
     server: "202.50.253.99"
     port: 19999
@@ -153,7 +194,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n010"
+  - name: "n014"
     type: ss
     server: "202.50.253.45"
     port: 19999
@@ -161,7 +202,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n011"
+  - name: "n015"
     type: ss
     server: "202.50.253.72"
     port: 19999
@@ -169,7 +210,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n012"
+  - name: "n016"
     type: ss
     server: "202.50.253.54"
     port: 19999
@@ -177,7 +218,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n013"
+  - name: "n017"
     type: ss
     server: "202.50.253.81"
     port: 19999
@@ -185,7 +226,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n014"
+  - name: "n018"
     type: vless
     server: "ru-nltw1.wemakecode.ru"
     port: 443
@@ -196,7 +237,7 @@ proxies:
     servername: "ru-nltw1.wemakecode.ru"
     client-fingerprint: chrome
 
-  - name: "n015"
+  - name: "n019"
     type: vless
     server: "164.5.225.125"
     port: 443
@@ -207,7 +248,7 @@ proxies:
     servername: "55661dt.nl9.hopnode.icu"
     client-fingerprint: chrome
 
-  - name: "n016"
+  - name: "n020"
     type: vless
     server: "13.141.36.136"
     port: 443
@@ -218,7 +259,7 @@ proxies:
     servername: "fc82dfx.nl8.h1clayd.click"
     client-fingerprint: chrome
 
-  - name: "n017"
+  - name: "n021"
     type: vless
     server: "196.240.4.23"
     port: 443
@@ -229,7 +270,7 @@ proxies:
     servername: "0a6d793d.ferrin.uk"
     client-fingerprint: chrome
 
-  - name: "n018"
+  - name: "n022"
     type: vless
     server: "196.240.6.121"
     port: 443
@@ -240,7 +281,7 @@ proxies:
     servername: "20be5387.ferrin.uk"
     client-fingerprint: chrome
 
-  - name: "n019"
+  - name: "n023"
     type: vless
     server: "196.196.148.85"
     port: 443
@@ -251,7 +292,7 @@ proxies:
     servername: "5d0319t.nl7.h1clayd.click"
     client-fingerprint: chrome
 
-  - name: "n020"
+  - name: "n024"
     type: vless
     server: "196.240.4.22"
     port: 443
@@ -260,54 +301,6 @@ proxies:
     tls: true
     udp: true
     servername: "4c922a45.ferrin.uk"
-    client-fingerprint: chrome
-
-  - name: "n021"
-    type: vless
-    server: "77.83.198.35"
-    port: 443
-    uuid: "69c4d58e-b232-4668-97d7-b43d96b739fb"
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "6a64d6t.pl5.hopnode.icu"
-    client-fingerprint: chrome
-
-  - name: "n022"
-    type: vless
-    server: "196.196.148.227"
-    port: 443
-    uuid: "2d0e52a0-2600-46a2-9b98-14ac868ce341"
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "6d0d3ct.se5.h1clayd.shop"
-    client-fingerprint: chrome
-
-  - name: "n023"
-    type: vless
-    server: "u0.w-2.de5.net"
-    port: 443
-    uuid: "978a52ab-646a-4460-a5a4-8a57e0c2085b"
-    network: "ws"
-    tls: true
-    udp: true
-    servername: "u0.w-2.de5.net"
-    client-fingerprint: chrome
-    ws-opts:
-      path: "/cAZEFdwMKxCQ5Ururch94"
-      headers:
-        Host: "u0.w-2.de5.net"
-
-  - name: "n024"
-    type: vless
-    server: "t5.w-9.de5.net"
-    port: 443
-    uuid: "a521e547-0a42-48cd-96df-1d366585e303"
-    network: "xhttp"
-    tls: true
-    udp: true
-    servername: "t5.w-9.de5.net"
     client-fingerprint: chrome
 
 proxy-groups:
