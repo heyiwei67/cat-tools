@@ -1,0 +1,41 @@
+name: 自动更新节点
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # 每 6 小时一次（UTC）
+  workflow_dispatch: {}       # 支持手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 抓取并生成配置
+        run: python scripts/update_nodes.py
+
+      - name: 校验配置
+        run: |
+          curl -sL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.0/mihomo-linux-amd64-v1.19.0.gz || true
+          if [ -f mihomo.gz ]; then gunzip -f mihomo.gz && chmod +x mihomo && ./mihomo -t -d . -f proxy-config.yaml || true; fi
+
+      - name: 提交变更
+        run: |
+          git config user.name "node-bot"
+          git config user.email "node-bot@users.noreply.github.com"
+          if git diff --quiet proxy-config.yaml; then
+            echo "配置无变化，跳过提交"
+          else
+            git add proxy-config.yaml
+            git commit -m "chore: 自动更新节点配置 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
