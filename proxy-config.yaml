@@ -23,6 +23,84 @@ dns:
 proxies:
   - name: "n000"
     type: vless
+    server: "d3o03cukaajh88.cloudfront.net"
+    port: 443
+    uuid: "2647a7d7-a909-44b4-a670-684620df1c3a"
+    network: "ws"
+    tls: true
+    udp: true
+    servername: "d3o03cukaajh88.cloudfront.net"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "d3o03cukaajh88.cloudfront.net"
+
+  - name: "n001"
+    type: vless
+    server: "d2l5x8n8kpppv.cloudfront.net"
+    port: 443
+    uuid: "c3a8fe3a-5203-44dd-b301-28815e71dcf6"
+    network: "ws"
+    tls: true
+    udp: true
+    servername: "d2l5x8n8kpppv.cloudfront.net"
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/"
+      headers:
+        Host: "d2l5x8n8kpppv.cloudfront.net"
+
+  - name: "n002"
+    type: ss
+    server: "47.242.116.137"
+    port: 10612
+    cipher: "aes-256-gcm"
+    password: "DdJqjGAQ8QZzgSOn4rU/KG3zsNm+SVrDE3wMWxVlHt8="
+    udp: true
+
+  - name: "n003"
+    type: ss
+    server: "202.50.253.72"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "n004"
+    type: ss
+    server: "202.50.253.99"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "n005"
+    type: ss
+    server: "202.50.253.81"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "n006"
+    type: ss
+    server: "202.50.253.27"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "n007"
+    type: ss
+    server: "202.50.253.54"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "n008"
+    type: vless
     server: "139.162.91.182"
     port: 443
     uuid: "b4ec7f6b-b41e-4018-9f76-19204e138db9"
@@ -36,7 +114,7 @@ proxies:
       headers:
         Host: "itunes.apple.com"
 
-  - name: "n001"
+  - name: "n009"
     type: vless
     server: "172.233.129.172"
     port: 443
@@ -51,7 +129,7 @@ proxies:
       headers:
         Host: "itunes.apple.com"
 
-  - name: "n002"
+  - name: "n010"
     type: vless
     server: "172.105.197.24"
     port: 443
@@ -66,7 +144,7 @@ proxies:
       headers:
         Host: "itunes.apple.com"
 
-  - name: "n003"
+  - name: "n011"
     type: vless
     server: "172.235.32.253"
     port: 443
@@ -81,7 +159,7 @@ proxies:
       headers:
         Host: "itunes.apple.com"
 
-  - name: "n004"
+  - name: "n012"
     type: trojan
     server: "zhilegelian444.bpca2026.top"
     port: 443
@@ -89,7 +167,7 @@ proxies:
     sni: "zhilegelian444.bpca2026.top"
     udp: true
 
-  - name: "n005"
+  - name: "n013"
     type: vless
     server: "45.76.100.165"
     port: 443
@@ -104,7 +182,7 @@ proxies:
       headers:
         Host: "itunes.apple.com"
 
-  - name: "n006"
+  - name: "n014"
     type: vless
     server: "172.235.51.71"
     port: 443
@@ -119,7 +197,7 @@ proxies:
       headers:
         Host: "itunes.apple.com"
 
-  - name: "n007"
+  - name: "n015"
     type: vless
     server: "172.236.241.130"
     port: 443
@@ -134,7 +212,7 @@ proxies:
       headers:
         Host: "itunes.apple.com"
 
-  - name: "n008"
+  - name: "n016"
     type: vless
     server: "191.223.39.246"
     port: 443
@@ -145,134 +223,73 @@ proxies:
     servername: "www.17173.com"
     client-fingerprint: chrome
 
-  - name: "n009"
-    type: trojan
-    server: "sclass-c2.catcat321.com"
-    port: 20003
-    password: "ca71cf46-cebd-42f1-8c1f-42f60dac6246"
-    sni: "hk.catxstar.com"
-    udp: true
-
-  - name: "n010"
-    type: vless
-    server: "216.106.187.170"
-    port: 443
-    uuid: "03fcc618-b93d-6796-6aed-8a38c975d581"
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "kuruish.org"
-    client-fingerprint: chrome
-
-  - name: "n011"
-    type: vless
-    server: "8.217.1.203"
-    port: 8443
-    uuid: "8b17beac-b143-447d-aa68-14cbb121a602"
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "www.apple.com"
-    client-fingerprint: chrome
-
-  - name: "n012"
-    type: vless
-    server: "8.210.92.38"
-    port: 443
-    uuid: "4fc9dc3d-0d57-49e7-9bc0-e323165241bf"
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "www.ebay.com"
-    client-fingerprint: chrome
-
-  - name: "n013"
-    type: ss
-    server: "202.50.253.99"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "n014"
-    type: ss
-    server: "202.50.253.45"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "n015"
-    type: ss
-    server: "202.50.253.72"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "n016"
-    type: ss
-    server: "202.50.253.54"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
   - name: "n017"
-    type: ss
-    server: "202.50.253.81"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "n018"
     type: vless
-    server: "ru-nltw1.wemakecode.ru"
+    server: "assets.lvregina.top"
     port: 443
-    uuid: "8b068a65-22c3-47bc-9adf-177cb7b96b8d"
+    uuid: "a0aaa8cc-2245-4d35-bd40-89496774779d"
     network: "xhttp"
     tls: true
     udp: true
-    servername: "ru-nltw1.wemakecode.ru"
+    servername: "assets.lvregina.top"
+    client-fingerprint: chrome
+
+  - name: "n018"
+    type: vless
+    server: "48.102.143.203"
+    port: 4443
+    uuid: "a6730fb5-a88f-4e9d-992d-e11d19c370d9"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "www.oxaeprivett.online"
     client-fingerprint: chrome
 
   - name: "n019"
     type: vless
-    server: "164.5.225.125"
+    server: "179.254.166.3"
     port: 443
-    uuid: "1921f41b-3860-4a73-93c1-2d89e7b44b0b"
-    network: "tcp"
+    uuid: "1c8a8bf6-f6a6-40a4-a573-4db5010b2bd2"
+    network: "grpc"
     tls: true
     udp: true
-    servername: "55661dt.nl9.hopnode.icu"
+    servername: "graphregion.cleanfoodshop.org"
     client-fingerprint: chrome
 
   - name: "n020"
     type: vless
-    server: "13.141.36.136"
+    server: "89.150.40.253"
     port: 443
-    uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
-    network: "xhttp"
+    uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b"
+    network: "grpc"
     tls: true
     udp: true
-    servername: "fc82dfx.nl8.h1clayd.click"
+    servername: "c2a3fcg.de27.hopnode.icu"
     client-fingerprint: chrome
 
   - name: "n021"
     type: vless
-    server: "196.240.4.23"
+    server: "196.196.148.187"
     port: 443
-    uuid: "0a6d793d-c0a7-4085-ab1e-7a8273c6516e"
-    network: "xhttp"
+    uuid: "55bd4521-3f45-4749-9855-6f37d0140984"
+    network: "tcp"
     tls: true
     udp: true
-    servername: "0a6d793d.ferrin.uk"
+    servername: "33999at.de22.hopnode.icu"
     client-fingerprint: chrome
 
   - name: "n022"
     type: vless
-    server: "196.240.6.121"
+    server: "swe4.mlbaz.ir"
+    port: 8880
+    uuid: "719b9ff5-1b25-47a1-8ff1-8d8109246c7c"
+    network: "http"
+    tls: false
+    udp: true
+
+  - name: "n023"
+    type: vless
+    server: "196.240.6.120"
     port: 443
     uuid: "20be5387-ac14-45ea-a9d5-9ceb89eb64da"
     network: "xhttp"
@@ -281,26 +298,15 @@ proxies:
     servername: "20be5387.ferrin.uk"
     client-fingerprint: chrome
 
-  - name: "n023"
-    type: vless
-    server: "196.196.148.85"
-    port: 443
-    uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "5d0319t.nl7.h1clayd.click"
-    client-fingerprint: chrome
-
   - name: "n024"
     type: vless
-    server: "196.240.4.22"
-    port: 443
-    uuid: "4c922a45-0f84-449e-8bc9-99d9e2b7cf06"
-    network: "xhttp"
+    server: "foriran.captain-na.com"
+    port: 49448
+    uuid: "0aee6f21-b9cc-47e4-a447-c83d0976d57c"
+    network: "http"
     tls: true
     udp: true
-    servername: "4c922a45.ferrin.uk"
+    servername: "www.cloudflare.com"
     client-fingerprint: chrome
 
 proxy-groups:
