@@ -20,13 +20,20 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: 抓取并生成配置
-        run: python scripts/update_nodes.py
+      - name: 下载 mihomo（用于探测节点出口 ISP）
+        run: |
+          curl -sL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.0/mihomo-linux-amd64-v1.19.0.gz
+          gunzip -f mihomo.gz
+          chmod +x mihomo
+          ./mihomo -v || true
+
+      - name: 抓取并生成配置（住宅 IP 优先）
+        env:
+          MIHOMO_BIN: ./mihomo
+        run: python scripts/update_nodes.py --probe
 
       - name: 校验配置
-        run: |
-          curl -sL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.0/mihomo-linux-amd64-v1.19.0.gz || true
-          if [ -f mihomo.gz ]; then gunzip -f mihomo.gz && chmod +x mihomo && ./mihomo -t -d . -f proxy-config.yaml || true; fi
+        run: ./mihomo -t -d . -f proxy-config.yaml || true
 
       - name: 提交变更
         run: |
