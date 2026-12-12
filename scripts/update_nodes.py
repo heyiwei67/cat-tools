@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-CI 用：抓免费节点 -> TCP 粗筛 -> 生成 proxy-config.yaml
-在 GitHub Actions（境外网络）上运行，筛掉明显死掉的服务器。
+抓免费节点 -> TCP 粗筛 -> 【可选】经 mihomo 逐个探测出口 ISP -> 住宅 IP 优先 -> 生成 proxy-config.yaml
+用法:
+  python update_nodes.py            # 只做 TCP 筛选
+  python update_nodes.py --probe    # 额外探测 ISP，住宅优先
+环境变量:
+  MIHOMO_BIN   内核路径（默认 D:\\Clash Verge\\verge-mihomo.exe）
 """
 import base64
 import concurrent.futures as cf
@@ -9,8 +13,10 @@ import json
 import os
 import re
 import socket
-import ssl
+import subprocess
 import sys
+import tempfile
+import time
 import urllib.parse
 import urllib.request
 
@@ -23,6 +29,16 @@ SOURCES = [
 ]
 UA = {"User-Agent": "Mozilla/5.0 Chrome/131"}
 MAX_NODES = 25
+MAX_RESI = 10
+PROBE_PORT = 7895
+PROBE_API = 7896
+
+RESI = re.compile(r"(?i)(hinet|chunghwa|中华电信|cht|so-net|ocn|biglobe|plala|ntt|kddi|softbank|au one|nuro|"
+                  r"kt corp|korea telecom|sk broadband|lg u\+|hkt|hkbn|pccw|netvigator|singtel|starhub|"
+                  r"comcast|verizon|at&t|spectrum|cox|centurylink|vodafone|telecom italia|fastinfo|"
+                  r"deutsche telekom|1&1|ziggo|kpn|telenor|telstra|optus|chinanet|unicom|cmcc)")
+DC = re.compile(r"(?i)(gthost|vultr|digitalocean|linode|ovh|hetzner|contabo|阿里云|腾讯云|aliyun|tencent|"
+                r"amazon|aws|google|azure|cloud|hosting|server|datacenter|data center|m247|choopa|leaseweb)")
 
 HEAD = """mixed-port: 7897
 allow-lan: false
@@ -64,8 +80,7 @@ TAIL_RULES = """rules:
 
 def fetch(u):
     try:
-        ctx = ssl.create_default_context()
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40, context=ctx) as r:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40) as r:
             return r.read()
     except Exception as e:
         print("源失败 %s: %s" % (u[-40:], e))
@@ -150,7 +165,71 @@ def to_yaml(link, name):
     return None
 
 
+def probe_isp(links, workdir):
+    """经 mihomo 逐个节点查出口 ISP，返回 {link: (isp, is_residential)}"""
+    mihomo = os.environ.get("MIHOMO_BIN", r"D:\Clash Verge\verge-mihomo.exe")
+    if not os.path.exists(mihomo):
+        print("探测跳过：找不到内核 " + mihomo)
+        return {}
+
+    blocks, names = [], []
+    for i, l in enumerate(links[:30]):
+        nm = "p%02d" % i
+        y = to_yaml(l, nm)
+        if y:
+            blocks.append(y)
+            names.append(nm)
+    if not blocks:
+        return {}
+
+    cfg = ("mixed-port: %d\nexternal-controller: 127.0.0.1:%d\nmode: rule\nlog-level: error\n"
+           "dns:\n  enable: false\n\nproxies:\n%s\n\nproxy-groups:\n  - name: P\n    type: select\n"
+           "    proxies: [%s]\n\nrules:\n  - MATCH,P\n") % (
+        PROBE_PORT, PROBE_API, "\n".join(blocks), ", ".join('"%s"' % n for n in names))
+    cfg_path = os.path.join(workdir, "probe.yaml")
+    with open(cfg_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(cfg)
+
+    proc = subprocess.Popen([mihomo, "-d", workdir, "-f", cfg_path],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(6)
+    api = "http://127.0.0.1:%d" % PROBE_API
+    try:
+        urllib.request.urlopen(api + "/version", timeout=5).read()
+    except Exception:
+        print("探测跳过：内核没起来")
+        proc.terminate()
+        return {}
+
+    op = urllib.request.build_opener(
+        urllib.request.ProxyHandler({"http": "http://127.0.0.1:%d" % PROBE_PORT}))
+    out = {}
+    for n, l in zip(names, links[:30]):
+        try:
+            req = urllib.request.Request(api + "/proxies/P", data=json.dumps({"name": n}).encode(),
+                                         method="PUT", headers={"Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=6).read()
+            time.sleep(0.3)
+            r = op.open("http://ip-api.com/json/?fields=status,countryCode,isp,org,as", timeout=12)
+            j = json.loads(r.read())
+            isp = (j.get("isp") or "") + " " + (j.get("org") or "") + " " + (j.get("as") or "")
+            if j.get("status") != "success":
+                continue
+            resi = bool(RESI.search(isp)) and not bool(DC.search(isp))
+            out[l] = (isp.strip(), resi, j.get("countryCode", ""))
+            print("   %s %-6s %-40s %s" % (n, j.get("countryCode", ""), isp.strip()[:40],
+                                          "住宅" if resi else "机房"))
+        except Exception:
+            continue
+    try:
+        proc.terminate()
+    except Exception:
+        pass
+    return out
+
+
 def main():
+    use_probe = "--probe" in sys.argv
     cands = []
     for u in SOURCES:
         cands += decode(fetch(u))
@@ -167,8 +246,26 @@ def main():
     alive = [l for l, ok in zip(uniq, flags) if ok]
     print("TCP 存活:", len(alive))
 
+    geo = {}
+    if use_probe and alive:
+        workdir = tempfile.mkdtemp(prefix="probe-")
+        geo = probe_isp(alive, workdir)
+        resi = [l for l in alive if geo.get(l, (None, False))[1]]
+        print("住宅节点:", len(resi))
+
+    # 排序：住宅优先，其次原顺序
+    def rank(l):
+        g = geo.get(l)
+        if not g:
+            return 2
+        return 0 if g[1] else 1
+    ordered = sorted(alive, key=rank)
+    resi_count = sum(1 for l in ordered if geo.get(l, (None, False))[1])
+    picked = ordered[:max(MAX_NODES, min(len(ordered), MAX_RESI + MAX_NODES))]
+    picked = picked[:MAX_NODES]
+
     blocks, names = [], []
-    for i, l in enumerate(alive[:MAX_NODES]):
+    for i, l in enumerate(picked):
         nm = "n%03d" % i
         y = to_yaml(l, nm)
         if y:
@@ -187,7 +284,7 @@ def main():
     out = HEAD + "\n".join(blocks) + groups + TAIL_RULES
     with open("proxy-config.yaml", "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
-    print("已生成 proxy-config.yaml，节点:", len(names))
+    print("已生成 proxy-config.yaml，节点 %d（其中住宅 %d）" % (len(names), min(resi_count, len(names))))
     return 0
 
 
