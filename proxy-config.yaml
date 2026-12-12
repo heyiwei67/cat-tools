@@ -53,27 +53,18 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n004"
-    type: vless
-    server: "196.240.6.120"
-    port: 443
-    uuid: "20be5387-ac14-45ea-a9d5-9ceb89eb64da"
-    network: "xhttp"
-    tls: true
-    udp: true
-    servername: "20be5387.ferrin.uk"
-    client-fingerprint: chrome
-
 proxy-groups:
   - name: PROXY
-    type: fallback
+    type: select
+    proxies: ["n000", "n001", "n002", "n003"]
+  - name: 自动优选
+    type: url-test
     url: https://www.google.com/generate_204
     expected-status: "204"
     interval: 300
-    proxies: ["n000", "n001", "n002", "n003", "n004"]
-  - name: 手动
-    type: select
-    proxies: ["n000", "n001", "n002", "n003", "n004"]
+    tolerance: 80
+    lazy: true
+    proxies: ["n000", "n001", "n002", "n003"]
 
 rules:
   - DOMAIN-SUFFIX,google.com,PROXY
