@@ -22,29 +22,6 @@ dns:
 
 proxies:
   - name: "n000"
-    type: vless
-    server: "d2l5x8n8kpppv.cloudfront.net"
-    port: 443
-    uuid: "c3a8fe3a-5203-44dd-b301-28815e71dcf6"
-    network: "ws"
-    tls: true
-    udp: true
-    servername: "d2l5x8n8kpppv.cloudfront.net"
-    client-fingerprint: chrome
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "d2l5x8n8kpppv.cloudfront.net"
-
-  - name: "n001"
-    type: ss
-    server: "202.50.253.72"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "n002"
     type: ss
     server: "202.50.253.99"
     port: 19999
@@ -52,7 +29,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n003"
+  - name: "n001"
     type: ss
     server: "202.50.253.81"
     port: 19999
@@ -60,7 +37,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n004"
+  - name: "n002"
     type: ss
     server: "202.50.253.27"
     port: 19999
@@ -68,7 +45,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n005"
+  - name: "n003"
     type: ss
     server: "202.50.253.54"
     port: 19999
@@ -76,7 +53,7 @@ proxies:
     password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     udp: true
 
-  - name: "n006"
+  - name: "n004"
     type: vless
     server: "196.240.6.120"
     port: 443
@@ -89,17 +66,14 @@ proxies:
 
 proxy-groups:
   - name: PROXY
-    type: url-test
-    url: https://cp.cloudflare.com/generate_204
+    type: fallback
+    url: https://www.google.com/generate_204
     expected-status: "204"
     interval: 300
-    tolerance: 60
-    lazy: true
-    max-fail: 3
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006"]
+    proxies: ["n000", "n001", "n002", "n003", "n004"]
   - name: 手动
     type: select
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006"]
+    proxies: ["n000", "n001", "n002", "n003", "n004"]
 
 rules:
   - DOMAIN-SUFFIX,google.com,PROXY
