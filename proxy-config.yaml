@@ -32,16 +32,16 @@ proxies:
 
   - name: "n001"
     type: hysteria2
-    server: "217.60.94.247"
+    server: "188.225.38.181"
     port: 443
-    password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
-    sni: "dc1.evilnet.lat"
+    password: "0xJ5rAQVkpnQxcwec26DWh"
+    sni: "www.godotengine.org"
     skip-cert-verify: true
     udp: true
 
   - name: "n002"
     type: hysteria2
-    server: "dc1.evilnet.lat"
+    server: "217.60.94.247"
     port: 443
     password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
     sni: "dc1.evilnet.lat"
@@ -59,6 +59,15 @@ proxies:
 
   - name: "n004"
     type: hysteria2
+    server: "dc1.evilnet.lat"
+    port: 443
+    password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
+    sni: "dc1.evilnet.lat"
+    skip-cert-verify: true
+    udp: true
+
+  - name: "n005"
+    type: hysteria2
     server: "66.90.116.144"
     port: 443
     password: "ff7af332-575f-4078-b4cc-0c6945a90fa6"
@@ -66,7 +75,16 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n005"
+  - name: "n006"
+    type: hysteria2
+    server: "66.90.116.144"
+    port: 443
+    password: "ff7af332-575f-4078-b4cc-0c6945a90fa6"
+    sni: "app.streamru30.net"
+    skip-cert-verify: true
+    udp: true
+
+  - name: "n007"
     type: vless
     server: "95.174.68.188"
     port: 14430
@@ -79,18 +97,14 @@ proxies:
       headers:
         Host: "95.174.68.188"
 
-  - name: "n006"
+  - name: "n008"
     type: vless
-    server: "84.235.244.108"
-    port: 22573
-    uuid: "39947382-3212-41c9-bc3a-589574ac8b23"
-    network: "ws"
+    server: "159.195.207.238"
+    port: 49313
+    uuid: "855c7aaa-e7d6-463e-971e-d36032744428"
+    network: "tcp"
     tls: false
     udp: true
-    ws-opts:
-      path: "/"
-      headers:
-        Host: "uae.unixzone.us"
 
 proxy-groups:
   - name: PROXY
@@ -101,10 +115,10 @@ proxy-groups:
     tolerance: 100
     lazy: true
     max-fail: 3
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008"]
   - name: 手动
     type: select
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008"]
 
 rules:
   - DOMAIN-SUFFIX,google.com,PROXY
