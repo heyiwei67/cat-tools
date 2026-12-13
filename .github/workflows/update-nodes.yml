@@ -2,8 +2,13 @@ name: 自动更新节点
 
 on:
   schedule:
-    - cron: "17 */6 * * *"   # 每 6 小时一次（UTC）
-  workflow_dispatch: {}       # 支持手动触发
+    - cron: "17 */8 * * *"   # 每 8 小时一次（避开整点拥堵，减少无效提交）
+  workflow_dispatch: {}
+
+# 定时与手动同时触发时串行，避免 push 冲突
+concurrency:
+  group: update-nodes
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -11,6 +16,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -20,20 +26,22 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: 下载 mihomo（用于探测节点出口 ISP）
+      - name: 下载 mihomo（用于探测节点出口与校验配置）
         run: |
-          curl -sL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.0/mihomo-linux-amd64-v1.19.0.gz
+          set -e
+          V=v1.19.0
+          curl -fsSL -o mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/${V}/mihomo-linux-amd64-${V}.gz"
           gunzip -f mihomo.gz
           chmod +x mihomo
-          ./mihomo -v || true
+          ./mihomo -v
 
-      - name: 抓取并生成配置（住宅 IP 优先）
+      - name: 抓取并生成配置（住宅优先 + 真实可用性过滤）
         env:
           MIHOMO_BIN: ./mihomo
         run: python scripts/update_nodes.py --probe
 
-      - name: 校验配置
-        run: ./mihomo -t -d . -f proxy-config.yaml || true
+      - name: 校验配置（失败即中断）
+        run: ./mihomo -t -d . -f proxy-config.yaml
 
       - name: 提交变更
         run: |
@@ -41,8 +49,9 @@ jobs:
           git config user.email "node-bot@users.noreply.github.com"
           if git diff --quiet proxy-config.yaml; then
             echo "配置无变化，跳过提交"
-          else
-            git add proxy-config.yaml
-            git commit -m "chore: 自动更新节点配置 $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            exit 0
           fi
+          git add proxy-config.yaml
+          git commit -m "chore: 自动更新节点配置 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash || true
+          git push
