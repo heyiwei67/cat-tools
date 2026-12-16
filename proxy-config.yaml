@@ -23,107 +23,55 @@ dns:
 proxies:
   - name: "n000"
     type: vless
-    server: "48.102.167.68"
-    port: 443
-    uuid: "9f6cb107-93db-4b1a-baf8-8b557d9f0921"
+    server: "155.117.141.7"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     network: "tcp"
     tls: true
     udp: true
     flow: "xtls-rprx-vision"
-    servername: "www.asus.com"
-    client-fingerprint: firefox
+    servername: "cloudflare.com"
+    client-fingerprint: random
     reality-opts:
-      public-key: "JU4raPtQVSMnDE7qcak9XI4Eo4DHOfqtT8Gef43uQV8"
-      short-id: "b79e34c67850ba15"
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
 
   - name: "n001"
-    type: vless
-    server: "5.161.29.23"
-    port: 443
-    uuid: "cdb5ab76-8610-45d9-b22d-dbb351e2b135"
+    type: vmess
+    server: "136.176.200.6"
+    port: 11371
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: auto
     network: "tcp"
     tls: true
     udp: true
-    flow: "xtls-rprx-vision"
-    servername: "www.python.org"
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: "IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk"
-      short-id: "f79125b987dc2e81"
+    servername: "xmfhlpy.com"
 
   - name: "n002"
+    type: ss
+    server: "151.247.44.9"
+    port: 19999
+    cipher: "aes-256-gcm"
+    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    udp: true
+
+  - name: "n003"
     type: vless
-    server: "91.98.98.152"
-    port: 443
-    uuid: "e3861ee2-1512-496c-bd5f-c49ca2608776"
+    server: "151.247.44.7"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     network: "tcp"
     tls: true
     udp: true
     flow: "xtls-rprx-vision"
-    servername: "www.asus.com"
-    client-fingerprint: firefox
+    servername: "cloudflare.com"
+    client-fingerprint: random
     reality-opts:
-      public-key: "GWAB1Wid-gJl3-jfLmi_2Ab4qv_2pPEJZlnK2hNQczk"
-      short-id: "158e0d07275f5969"
-
-  - name: "n003"
-    type: vmess
-    server: "178.83.114.96"
-    port: 11371
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: auto
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "xmfhlpy.com"
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
 
   - name: "n004"
-    type: vmess
-    server: "178.83.114.62"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: auto
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "xmfhlpy.com"
-
-  - name: "n005"
-    type: vmess
-    server: "151.247.44.6"
-    port: 11371
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: auto
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "xmfhlpy.com"
-
-  - name: "n006"
-    type: vmess
-    server: "151.247.44.8"
-    port: 1270
-    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
-    alterId: 0
-    cipher: auto
-    network: "tcp"
-    tls: true
-    udp: true
-    servername: "xmfhlpy.com"
-
-  - name: "n007"
-    type: hysteria2
-    server: "38.207.136.9"
-    port: 443
-    password: "FuxeHy2_2026Pass"
-    sni: "jp.fuxe-source.top"
-    skip-cert-verify: true
-    udp: true
-
-  - name: "n008"
     type: hysteria2
     server: "217.60.94.247"
     port: 443
@@ -132,7 +80,7 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n009"
+  - name: "n005"
     type: hysteria2
     server: "31.58.118.183"
     port: 443
@@ -141,7 +89,16 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n010"
+  - name: "n006"
+    type: hysteria2
+    server: "dc1.evilnet.lat"
+    port: 443
+    password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
+    sni: "dc1.evilnet.lat"
+    skip-cert-verify: true
+    udp: true
+
+  - name: "n007"
     type: hysteria2
     server: "66.90.116.144"
     port: 443
@@ -150,7 +107,7 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n011"
+  - name: "n008"
     type: hysteria2
     server: "66.90.116.144"
     port: 443
@@ -159,7 +116,7 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n012"
+  - name: "n009"
     type: vless
     server: "95.174.68.188"
     port: 14430
@@ -181,10 +138,10 @@ proxy-groups:
     tolerance: 100
     lazy: true
     max-fail: 3
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008", "n009", "n010", "n011", "n012"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008", "n009"]
   - name: 手动
     type: select
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008", "n009", "n010", "n011", "n012"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008", "n009"]
 
 rules:
   - DOMAIN-SUFFIX,google.com,PROXY
