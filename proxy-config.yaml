@@ -22,24 +22,21 @@ dns:
 
 proxies:
   - name: "n000"
-    type: vless
-    server: "155.117.141.7"
-    port: 52014
-    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    type: vmess
+    server: "163.8.44.8"
+    port: 1270
+    uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
+    alterId: 0
+    cipher: auto
     network: "tcp"
     tls: true
     udp: true
-    flow: "xtls-rprx-vision"
-    servername: "cloudflare.com"
-    client-fingerprint: random
-    reality-opts:
-      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-      short-id: "d4b7e8c1a9f2b3e5"
+    servername: "xmfhlpy.com"
 
   - name: "n001"
     type: vmess
-    server: "136.176.200.6"
-    port: 11371
+    server: "87.83.171.8"
+    port: 1270
     uuid: "5c040f1d-45db-43bd-8d46-e4950e433735"
     alterId: 0
     cipher: auto
@@ -49,16 +46,8 @@ proxies:
     servername: "xmfhlpy.com"
 
   - name: "n002"
-    type: ss
-    server: "151.247.44.9"
-    port: 19999
-    cipher: "aes-256-gcm"
-    password: "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    udp: true
-
-  - name: "n003"
     type: vless
-    server: "151.247.44.7"
+    server: "151.247.44.16"
     port: 52014
     uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     network: "tcp"
@@ -71,7 +60,7 @@ proxies:
       public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
       short-id: "d4b7e8c1a9f2b3e5"
 
-  - name: "n004"
+  - name: "n003"
     type: hysteria2
     server: "217.60.94.247"
     port: 443
@@ -80,16 +69,7 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n005"
-    type: hysteria2
-    server: "31.58.118.183"
-    port: 443
-    password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
-    sni: "dc1.evilnet.lat"
-    skip-cert-verify: true
-    udp: true
-
-  - name: "n006"
+  - name: "n004"
     type: hysteria2
     server: "dc1.evilnet.lat"
     port: 443
@@ -98,27 +78,18 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n007"
-    type: hysteria2
-    server: "66.90.116.144"
-    port: 443
-    password: "ff7af332-575f-4078-b4cc-0c6945a90fa6"
-    sni: "app.streamru30.net"
-    skip-cert-verify: true
-    udp: true
-
-  - name: "n008"
+  - name: "n005"
     type: vless
-    server: "95.174.68.188"
-    port: 14430
-    uuid: "965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0"
+    server: "84.235.244.108"
+    port: 22573
+    uuid: "39947382-3212-41c9-bc3a-589574ac8b23"
     network: "ws"
     tls: false
     udp: true
     ws-opts:
-      path: "/vless"
+      path: "/"
       headers:
-        Host: "95.174.68.188"
+        Host: "uae.unixzone.us"
 
 proxy-groups:
   - name: PROXY
@@ -129,10 +100,10 @@ proxy-groups:
     tolerance: 100
     lazy: true
     max-fail: 3
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005"]
   - name: 手动
     type: select
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005"]
 
 rules:
   - DOMAIN-SUFFIX,google.com,PROXY
