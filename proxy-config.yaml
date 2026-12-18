@@ -131,6 +131,15 @@ proxies:
       headers:
         Host: "ov-france1.09vpn.com"
 
+  - name: "n009"
+    type: vless
+    server: "57.129.131.200"
+    port: 4443
+    uuid: "d300b913-0df9-47f9-a3eb-fec6bb879872"
+    network: "tcp"
+    tls: false
+    udp: true
+
 proxy-groups:
   - name: PROXY
     type: url-test
@@ -140,10 +149,10 @@ proxy-groups:
     tolerance: 100
     lazy: true
     max-fail: 3
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008", "n009"]
   - name: 手动
     type: select
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008", "n009"]
 
 rules:
   - DOMAIN-SUFFIX,google.com,PROXY
