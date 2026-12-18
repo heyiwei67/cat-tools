@@ -23,7 +23,7 @@ dns:
 proxies:
   - name: "n000"
     type: vless
-    server: "178.83.114.88"
+    server: "151.247.44.16"
     port: 52014
     uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     network: "tcp"
@@ -37,6 +37,21 @@ proxies:
       short-id: "d4b7e8c1a9f2b3e5"
 
   - name: "n001"
+    type: vless
+    server: "178.83.114.88"
+    port: 52014
+    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    network: "tcp"
+    tls: true
+    udp: true
+    flow: "xtls-rprx-vision"
+    servername: "cloudflare.com"
+    client-fingerprint: random
+    reality-opts:
+      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
+      short-id: "d4b7e8c1a9f2b3e5"
+
+  - name: "n002"
     type: vmess
     server: "82.47.148.33"
     port: 11371
@@ -48,7 +63,7 @@ proxies:
     udp: true
     servername: "xmfhlpy.com"
 
-  - name: "n002"
+  - name: "n003"
     type: vless
     server: "155.117.141.16"
     port: 52014
@@ -63,7 +78,7 @@ proxies:
       public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
       short-id: "d4b7e8c1a9f2b3e5"
 
-  - name: "n003"
+  - name: "n004"
     type: hysteria2
     server: "31.58.118.183"
     port: 443
@@ -72,21 +87,12 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n004"
+  - name: "n005"
     type: hysteria2
     server: "dc1.evilnet.lat"
     port: 443
     password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
     sni: "dc1.evilnet.lat"
-    skip-cert-verify: true
-    udp: true
-
-  - name: "n005"
-    type: hysteria2
-    server: "66.90.116.144"
-    port: 443
-    password: "ff7af332-575f-4078-b4cc-0c6945a90fa6"
-    sni: "app.streamru30.net"
     skip-cert-verify: true
     udp: true
 
@@ -112,6 +118,19 @@ proxies:
       headers:
         Host: "95.174.68.188"
 
+  - name: "n008"
+    type: vless
+    server: "ov-france1.09vpn.com"
+    port: 80
+    uuid: "25f86cb1-2140-4085-abcb-c3a0ea7a4be0"
+    network: "ws"
+    tls: false
+    udp: true
+    ws-opts:
+      path: "/vless/"
+      headers:
+        Host: "ov-france1.09vpn.com"
+
 proxy-groups:
   - name: PROXY
     type: url-test
@@ -121,10 +140,10 @@ proxy-groups:
     tolerance: 100
     lazy: true
     max-fail: 3
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008"]
   - name: 手动
     type: select
-    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007"]
+    proxies: ["n000", "n001", "n002", "n003", "n004", "n005", "n006", "n007", "n008"]
 
 rules:
   - DOMAIN-SUFFIX,google.com,PROXY
