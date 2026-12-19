@@ -23,21 +23,6 @@ dns:
 proxies:
   - name: "n000"
     type: vless
-    server: "151.247.44.16"
-    port: 52014
-    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
-    network: "tcp"
-    tls: true
-    udp: true
-    flow: "xtls-rprx-vision"
-    servername: "cloudflare.com"
-    client-fingerprint: random
-    reality-opts:
-      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-      short-id: "d4b7e8c1a9f2b3e5"
-
-  - name: "n001"
-    type: vless
     server: "178.83.114.88"
     port: 52014
     uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
@@ -51,7 +36,7 @@ proxies:
       public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
       short-id: "d4b7e8c1a9f2b3e5"
 
-  - name: "n002"
+  - name: "n001"
     type: vmess
     server: "82.47.148.33"
     port: 11371
@@ -63,7 +48,7 @@ proxies:
     udp: true
     servername: "xmfhlpy.com"
 
-  - name: "n003"
+  - name: "n002"
     type: vless
     server: "155.117.141.16"
     port: 52014
@@ -78,7 +63,7 @@ proxies:
       public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
       short-id: "d4b7e8c1a9f2b3e5"
 
-  - name: "n004"
+  - name: "n003"
     type: hysteria2
     server: "31.58.118.183"
     port: 443
@@ -87,12 +72,21 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n005"
+  - name: "n004"
     type: hysteria2
     server: "dc1.evilnet.lat"
     port: 443
     password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
     sni: "dc1.evilnet.lat"
+    skip-cert-verify: true
+    udp: true
+
+  - name: "n005"
+    type: hysteria2
+    server: "66.90.116.144"
+    port: 443
+    password: "ff7af332-575f-4078-b4cc-0c6945a90fa6"
+    sni: "app.streamru30.net"
     skip-cert-verify: true
     udp: true
 
