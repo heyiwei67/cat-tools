@@ -23,7 +23,7 @@ dns:
 proxies:
   - name: "n000"
     type: vless
-    server: "178.83.114.88"
+    server: "151.247.44.16"
     port: 52014
     uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     network: "tcp"
@@ -49,21 +49,6 @@ proxies:
     servername: "xmfhlpy.com"
 
   - name: "n002"
-    type: vless
-    server: "155.117.141.16"
-    port: 52014
-    uuid: "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
-    network: "tcp"
-    tls: true
-    udp: true
-    flow: "xtls-rprx-vision"
-    servername: "cloudflare.com"
-    client-fingerprint: random
-    reality-opts:
-      public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-      short-id: "d4b7e8c1a9f2b3e5"
-
-  - name: "n003"
     type: hysteria2
     server: "31.58.118.183"
     port: 443
@@ -72,12 +57,21 @@ proxies:
     skip-cert-verify: true
     udp: true
 
-  - name: "n004"
+  - name: "n003"
     type: hysteria2
     server: "dc1.evilnet.lat"
     port: 443
     password: "cf4bb54a-7b88-4edf-962b-8068c7ecfffa"
     sni: "dc1.evilnet.lat"
+    skip-cert-verify: true
+    udp: true
+
+  - name: "n004"
+    type: hysteria2
+    server: "66.90.116.144"
+    port: 443
+    password: "ff7af332-575f-4078-b4cc-0c6945a90fa6"
+    sni: "app.streamru30.net"
     skip-cert-verify: true
     udp: true
 
@@ -91,15 +85,6 @@ proxies:
     udp: true
 
   - name: "n006"
-    type: hysteria2
-    server: "66.90.116.144"
-    port: 443
-    password: "ff7af332-575f-4078-b4cc-0c6945a90fa6"
-    sni: "app.streamru30.net"
-    skip-cert-verify: true
-    udp: true
-
-  - name: "n007"
     type: vless
     server: "95.174.68.188"
     port: 14430
@@ -112,7 +97,7 @@ proxies:
       headers:
         Host: "95.174.68.188"
 
-  - name: "n008"
+  - name: "n007"
     type: vless
     server: "ov-france1.09vpn.com"
     port: 80
@@ -125,7 +110,7 @@ proxies:
       headers:
         Host: "ov-france1.09vpn.com"
 
-  - name: "n009"
+  - name: "n008"
     type: vless
     server: "57.129.131.200"
     port: 4443
@@ -133,6 +118,19 @@ proxies:
     network: "tcp"
     tls: false
     udp: true
+
+  - name: "n009"
+    type: vless
+    server: "13.140.56.100"
+    port: 14430
+    uuid: "68512eac-cd53-4de3-8d1e-08f6e04af1a9"
+    network: "ws"
+    tls: false
+    udp: true
+    ws-opts:
+      path: "/vless"
+      headers:
+        Host: "13.140.56.100"
 
 proxy-groups:
   - name: PROXY
