@@ -60,6 +60,14 @@ log-level: warning
 ipv6: false
 tcp-concurrent: true
 unified-delay: true
+sniffer:
+  enable: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
 external-controller: 127.0.0.1:9097
 
 dns:
@@ -262,110 +270,147 @@ def to_yaml(link, name):
     return None
 
 
+SERVICE_TESTS = [
+    ("cloudflare", "https://www.gstatic.com/generate_204"),
+    ("google", "https://www.google.com/generate_204"),
+    ("youtube", "https://www.youtube.com/"),
+    ("github", "https://github.com/"),
+    ("chatgpt", "https://chatgpt.com/"),
+    ("x", "https://x.com/"),
+]
+SERVICE_GROUP = {"chatgpt": "AI组", "youtube": "视频组", "x": "社交组", "github": "GitHub组"}
+MAX_PER_PREFIX = 4
+
+
+def http_via(op, url, timeout=5):
+    t0 = time.monotonic()
+    try:
+        r = op.open(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 Chrome/131"}), timeout=timeout)
+        code = r.status
+        r.read(1024)
+        ok = 200 <= code < 400
+        return (time.monotonic() - t0) * 1000, ok, code
+    except urllib.error.HTTPError as e:
+        ok = 200 <= e.code < 400
+        return (time.monotonic() - t0) * 1000, ok, e.code
+    except Exception:
+        return None
+
+
 def probe_nodes(pairs, workdir):
-    """逐个节点做真实 HTTP 探测，返回 {name: {"ok","lat","cc","isp","resi"}}"""
+    """真实验证：测速/稳定性/分服务可用性/出口 ISP，返回 {name: record}"""
     mihomo = os.environ.get("MIHOMO_BIN", r"D:\Clash Verge\verge-mihomo.exe")
     if not os.path.exists(mihomo):
         print("探测跳过：找不到内核 " + mihomo)
         return {}
-
     blocks, names = [], []
     for nm, l in pairs:
         y = to_yaml(l, nm)
         if y:
-            blocks.append(y)
-            names.append(nm)
+            blocks.append(y); names.append(nm)
     if not blocks:
         return {}
-
     cfg = ("mixed-port: %d\nexternal-controller: 127.0.0.1:%d\nmode: rule\nlog-level: error\n"
            "dns:\n  enable: false\n\nproxies:\n%s\n\nproxy-groups:\n  - name: P\n    type: select\n"
            "    proxies: [%s]\n\nrules:\n  - MATCH,P\n") % (
         PROBE_PORT, PROBE_API, "\n".join(blocks), ", ".join('"%s"' % n for n in names))
-    p = os.path.join(workdir, "probe.yaml")
-    with open(p, "w", encoding="utf-8", newline="\n") as f:
+    pth = os.path.join(workdir, "probe.yaml")
+    with open(pth, "w", encoding="utf-8", newline="\n") as f:
         f.write(cfg)
-
-    proc = subprocess.Popen([mihomo, "-d", workdir, "-f", p],
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    proc = subprocess.Popen([mihomo, "-d", workdir, "-f", pth], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     api = "http://127.0.0.1:%d" % PROBE_API
     started = False
     for _ in range(30):
-        time.sleep(0.6)
+        time.sleep(0.5)
         try:
-            NOPROXY.open(api + "/version", timeout=3).read()
-            started = True
-            break
+            NOPROXY.open(api + "/version", timeout=3).read(); started = True; break
         except Exception:
             pass
     if not started:
         print("探测跳过：内核没起来")
-        try:
-            proc.terminate()
-        except Exception:
-            pass
+        try: proc.terminate()
+        except Exception: pass
         return {}
-
-    # 环境里若带 NO_PROXY=*，urllib 会静默绕过代理改成直连——必须清掉再探测
     for k in ("NO_PROXY", "no_proxy"):
         os.environ.pop(k, None)
+    pp = "http://127.0.0.1:%d" % PROBE_PORT
     proxy_op = urllib.request.build_opener(
-        urllib.request.ProxyHandler({"http": "http://127.0.0.1:%d" % PROBE_PORT,
-                                     "https": "http://127.0.0.1:%d" % PROBE_PORT}),
+        urllib.request.ProxyHandler({"http": pp, "https": pp}),
         urllib.request.HTTPSHandler(context=ssl._create_unverified_context()))
-    test_urls = ["https://www.gstatic.com/generate_204", "https://cp.cloudflare.com/generate_204"]
+    tests = dict(SERVICE_TESTS)
     out = {}
     for nm in names:
-        rec = {"ok": False, "lat": None, "cc": "", "isp": "", "resi": False}
+        rec = {"ok": False, "lat": None, "services": {}, "speed": 0.0, "stable": False,
+               "cc": "", "isp": "", "resi": False}
         try:
             req = urllib.request.Request(api + "/proxies/P", data=json.dumps({"name": nm}).encode(),
                                          method="PUT", headers={"Content-Type": "application/json"})
             NOPROXY.open(req, timeout=5).read()
             time.sleep(0.15)
-            best = None
-            for url in test_urls:
-                t0 = time.monotonic()
-                try:
-                    r = proxy_op.open(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=6)
-                    code = r.status
-                    r.read()
-                    if code in (200, 204):
-                        dt = (time.monotonic() - t0) * 1000
-                        best = dt if best is None else min(best, dt)
-                except urllib.error.HTTPError as e:
-                    if e.code in (200, 204):
-                        dt = (time.monotonic() - t0) * 1000
-                        best = dt if best is None else min(best, dt)
-                except Exception:
-                    pass
-            if best is not None:
-                rec["ok"] = True
-                rec["lat"] = int(round(best))
-                # 只有真实可用的节点才查出口信息（省 ip-api 配额）
-                try:
-                    j = json.loads(proxy_op.open(PROBE_URL, timeout=6).read())
-                    if j.get("status") == "success":
-                        isp = " ".join(filter(None, [j.get("isp"), j.get("org"), j.get("as")]))
-                        rec["cc"] = j.get("countryCode", "") or ""
-                        rec["isp"] = isp.strip()
-                        rec["resi"] = bool(RESI.search(isp)) and not bool(DC.search(isp))
-                except Exception:
-                    pass
+            # ① 快速门：cloudflare + google，全失败就跳过，不浪费时间
+            for svc in ("cloudflare", "google"):
+                res = http_via(proxy_op, tests[svc], timeout=5)
+                if res and res[1]:
+                    rec["services"][svc] = int(res[0])
+            if not rec["services"]:
+                out[nm] = rec
+                print("   %-7s FAIL" % nm)
+                continue
+            rec["ok"] = True
+            rec["lat"] = int(min(rec["services"].values()))
+            # ② 其余服务逐项测
+            for svc in ("youtube", "github", "chatgpt", "x"):
+                res = http_via(proxy_op, tests[svc], timeout=6)
+                if res and res[1]:
+                    rec["services"][svc] = int(res[0])
+            # ③ 稳定性：再测一轮 cloudflare
+            res2 = http_via(proxy_op, tests["cloudflare"], timeout=5)
+            rec["stable"] = bool(res2 and res2[1])
+            # ④ 吞吐：从 Cloudflare 拉 256KB
+            try:
+                t0 = time.monotonic(); total = 0
+                rr = proxy_op.open(urllib.request.Request("https://speed.cloudflare.com/__down?bytes=262144",
+                                                          headers={"User-Agent": "Mozilla/5.0"}), timeout=8)
+                while time.monotonic() - t0 < 6:
+                    b = rr.read(65536)
+                    if not b: break
+                    total += len(b)
+                dt = max(time.monotonic() - t0, 0.001)
+                rec["speed"] = round(total / 1e6 / dt, 2)
+            except Exception:
+                pass
+            # ⑤ 出口信息（只对可用节点查，省 ip-api 配额）
+            try:
+                j = json.loads(proxy_op.open(PROBE_URL, timeout=6).read())
+                if j.get("status") == "success":
+                    isp = " ".join(filter(None, [j.get("isp"), j.get("org"), j.get("as")]))
+                    rec["cc"] = j.get("countryCode", "") or ""
+                    rec["isp"] = isp.strip()
+                    rec["resi"] = bool(RESI.search(isp)) and not bool(DC.search(isp))
+            except Exception:
+                pass
         except Exception:
             pass
         out[nm] = rec
-        tag = "OK %4dms" % rec["lat"] if rec["ok"] else "FAIL     "
-        extra = ""
         if rec["ok"]:
-            extra = "%-3s %-34s %s" % (rec["cc"], rec["isp"][:34], "住宅" if rec["resi"] else "")
-            if rec["cc"] == "CN":
-                extra += " [国内出口->跳过]"
-        print("   %-7s %s %s" % (nm, tag, extra))
+            svcs = ",".join(rec["services"].keys())
+            print("   %-7s OK %5dms %5.2fMB/s %-30s %-3s %-30s %s %s" % (
+                nm, rec["lat"], rec["speed"], svcs[:30], rec["cc"], rec["isp"][:30],
+                "住宅" if rec["resi"] else "", "稳定" if rec["stable"] else "不稳"))
+        else:
+            print("   %-7s FAIL" % nm)
     try:
         proc.terminate()
     except Exception:
         pass
     return out
+
+
+def _prefix(host):
+    parts = (host or "").split(".")
+    if len(parts) == 4 and all(p.isdigit() for p in parts):
+        return ".".join(parts[:3]) + ".0/24"
+    return host or ""
 
 
 def main():
@@ -375,7 +420,6 @@ def main():
         i = sys.argv.index("--out")
         if i + 1 < len(sys.argv):
             out_path = sys.argv[i + 1]
-
     cands = []
     for u in SOURCES:
         got = decode(fetch(u))
@@ -385,34 +429,25 @@ def main():
     for l in cands:
         k = l.split("#")[0]
         if k not in seen:
-            seen.add(k)
-            uniq.append(l)
-    print("去重（链接）:", len(uniq))
-
-    # 同一 host:port 只留一条
+            seen.add(k); uniq.append(l)
     seen_hp, uniq2 = set(), []
     for l in uniq:
         hp = hostport(l)
         if not hp[0] or not hp[1] or hp in seen_hp:
             continue
-        seen_hp.add(hp)
-        uniq2.append(l)
+        seen_hp.add(hp); uniq2.append(l)
     uniq = uniq2
-    print("去重（服务器）:", len(uniq))
-
+    print("去重: 链接 %d -> 服务器 %d" % (len(seen), len(uniq)))
     with cf.ThreadPoolExecutor(max_workers=100) as ex:
         flags = list(ex.map(lambda l: tcp_ok(hostport(l)), uniq))
     alive = [l for l, ok in zip(uniq, flags) if ok][:TCP_LIMIT]
     print("TCP 存活（截断到 %d）: %d" % (TCP_LIMIT, len(alive)))
-
-    # 名称与链接同步过滤，保证不错位
     pairs = []
     for i, l in enumerate(alive):
         nm = "n%03d" % i
         if to_yaml(l, nm) is not None:
             pairs.append((nm, l))
     print("可解析节点:", len(pairs))
-
     geo = {}
     if use_probe and pairs:
         workdir = tempfile.mkdtemp(prefix="probe-")
@@ -423,69 +458,89 @@ def main():
         except Exception:
             pass
         print("探测完成:", len(geo), "个")
-
+    resi, normal = [], []
     if use_probe:
-        resi, normal = [], []
         for n, l in pairs:
             r = geo.get(n)
-            if not r or not r["ok"]:
+            if not r or not r["ok"] or r.get("cc") == "CN":
                 continue
-            if r["cc"] == "CN":      # 国内出口对翻墙没用
-                continue
-            item = (r["lat"] if r["lat"] is not None else 99999, r["isp"], n, l)
-            (resi if r["resi"] else normal).append(item)
-        resi.sort(key=lambda x: x[0])
-        normal.sort(key=lambda x: x[0])
+            ns = len(r["services"]) - (1 if "cloudflare" in r["services"] else 0)
+            if not r.get("stable") and ns < 2:
+                continue   # 不稳定且服务覆盖少 → 不要
+            score = ns * 10 + min(r.get("speed", 0), 30) * 2 - (r.get("lat") or 2000) / 200.0 + (5 if r.get("resi") else 0)
+            item = (score, r, n, l)
+            (resi if r.get("resi") else normal).append(item)
+        resi.sort(key=lambda x: -x[0]); normal.sort(key=lambda x: -x[0])
     else:
-        resi, normal = [], [(99999, "", n, l) for n, l in pairs]
+        normal = [(0, {}, n, l) for n, l in pairs]
+    picked, pref_count = [], {}
 
-    # 住宅优先 + 同服务器限流
-    from collections import Counter
-    host_count = Counter()
-
-    def take(src, limit, picked):
+    def take(src, limit):
         added = 0
-        for lat, isp, n, l in src:
+        for score, r, n, l in src:
             if added >= limit:
                 break
             h = hostport(l)[0]
-            if host_count[h] >= MAX_PER_HOST:
+            pf = _prefix(h)
+            if pref_count.get(pf, 0) >= MAX_PER_PREFIX:
                 continue
-            host_count[h] += 1
-            picked.append((lat, isp, n, l))
-            added += 1
+            pref_count[pf] = pref_count.get(pf, 0) + 1
+            picked.append((score, r, n, l)); added += 1
         return added
 
-    picked = []
-    r_added = take(resi, MAX_RESI, picked)
-    n_added = take(normal, MAX_NODES - len(picked), picked)
+    r_added = take(resi, MAX_RESI)
+    n_added = take(normal, MAX_NODES - len(picked))
     picked = picked[:MAX_NODES]
-    print("住宅 %d 个，普通 %d 个，入选合计 %d 个" % (r_added, n_added, len(picked)))
-    for lat, isp, n, l in picked[:12]:
-        print("   ★ %-6s %5sms  %s" % (n, lat if lat < 99999 else "-", isp[:40]))
-
+    print("住宅 %d 个，普通 %d 个，入选 %d 个" % (r_added, n_added, len(picked)))
+    for score, r, n, l in picked:
+        if r:
+            print("   ★ %-5s 分数%5.1f 延迟%5dms 速度%5.2fMB/s 服务[%s] %s %s" % (
+                n, score, r.get("lat") or 0, r.get("speed", 0),
+                ",".join(r.get("services", {}).keys()), r.get("cc", ""), "住宅" if r.get("resi") else ""))
     if not picked:
         print("没有可用节点，保持旧配置")
         return 1
-
-    blocks, names = [], []
-    for idx, (_, _, _, l) in enumerate(picked):
+    blocks, names, recs = [], [], []
+    for idx, (_, r, _, l) in enumerate(picked):
         nm = "n%03d" % idx
         y = to_yaml(l, nm)
         if y:
-            blocks.append(y)
-            names.append(nm)
+            blocks.append(y); names.append(nm); recs.append(r)
     if not blocks:
         return 1
-
-    groups = ('\nproxy-groups:\n  - name: PROXY\n    type: url-test\n'
-              '    url: https://www.gstatic.com/generate_204\n    expected-status: "204"\n'
-              '    interval: 300\n    tolerance: 150\n    lazy: true\n    max-fail: 3\n'
-              '    proxies: [' + ", ".join('"%s"' % n for n in names) + ']\n'
-              '  - name: 手动\n    type: select\n    proxies: ['
-              + ", ".join('"%s"' % n for n in names) + ']\n\n')
+    def members_for(svc):
+        ms = [name for name, r in zip(names, recs) if svc in (r.get("services") or {})]
+        return ms
+    groups = ["\nproxy-groups:"]
+    all_names = ", ".join('"%s"' % n for n in names)
+    groups.append('  - name: PROXY\n    type: fallback\n    url: https://www.gstatic.com/generate_204\n    expected-status: "204"\n    interval: 300\n    proxies: [%s]' % all_names)
+    service_groups = {}
+    for svc, gname in SERVICE_GROUP.items():
+        ms = members_for(svc)
+        if ms:
+            service_groups[gname] = ms
+            groups.append('  - name: %s\n    type: fallback\n    url: https://www.gstatic.com/generate_204\n    expected-status: "204"\n    interval: 300\n    proxies: [%s]' % (gname, ", ".join('"%s"' % m for m in ms)))
+    groups.append('  - name: 手动\n    type: select\n    proxies: [%s]' % all_names)
+    groups.append("")
+    rules = ["rules:"]
+    if "AI组" in service_groups:
+        for d in ("openai.com", "chatgpt.com", "oaistatic.com", "oaiusercontent.com"):
+            rules.append("  - DOMAIN-SUFFIX,%s,AI组" % d)
+    if "视频组" in service_groups:
+        for d in ("youtube.com", "googlevideo.com", "ytimg.com", "youtu.be"):
+            rules.append("  - DOMAIN-SUFFIX,%s,视频组" % d)
+    if "社交组" in service_groups:
+        for d in ("x.com", "twitter.com", "twimg.com", "t.co"):
+            rules.append("  - DOMAIN-SUFFIX,%s,社交组" % d)
+    if "GitHub组" in service_groups:
+        for d in ("github.com", "githubusercontent.com", "githubassets.com", "github.io"):
+            rules.append("  - DOMAIN-SUFFIX,%s,GitHub组" % d)
+    for d in ("google.com", "gstatic.com", "googleapis.com", "telegram.org", "t.me"):
+        rules.append("  - DOMAIN-SUFFIX,%s,PROXY" % d)
+    rules.append("  - GEOIP,CN,DIRECT")
+    rules.append("  - MATCH,PROXY")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(HEAD + "\n".join(blocks) + groups + TAIL_RULES)
+        f.write(HEAD + "\n".join(blocks) + "\n".join(groups) + "\n" + "\n".join(rules) + "\n")
     print("已生成 %s，节点 %d（住宅 %d）" % (out_path, len(names), r_added if use_probe else 0))
     return 0
 
